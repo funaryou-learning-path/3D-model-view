@@ -4,5 +4,6 @@ WORKDIR /workdir
 COPY . .
 WORKDIR /workdir/next-app
 RUN npm install
-CMD ["npm", "run", "dev"]
+RUN npm run build
+CMD ["npm", "run", "start"]
 EXPOSE 3000

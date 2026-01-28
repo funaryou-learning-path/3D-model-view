@@ -152,7 +152,7 @@ export default function App() {
     let mainExtension = '';
 
     // Register all files to the map
-    Array.from(files).forEach((file) => {
+    for (const file of Array.from(files)) {
       const url = URL.createObjectURL(file);
       objectURLs.current.set(file.name, url);
 
@@ -161,7 +161,7 @@ export default function App() {
         mainFile = file;
         mainExtension = extension;
       }
-    });
+    }
 
     if (!mainFile) {
       setError('Please provide a 3D model file (.gltf, .glb, .fbx, or .obj)');
